@@ -1,4 +1,4 @@
-# VS Code で Git を使う
+# Git with VS Code
 
 Windows の場合。
 
@@ -24,4 +24,3 @@ git config --local user.email [email]
 ## push
 
 configure user info before commit
-

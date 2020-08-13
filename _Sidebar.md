@@ -1,8 +1,8 @@
 [[Home]]
 
 - [Chocolatey(パッケージ管理)](chocolatey-package-manager)
-- [VS Code での .NET コンソールアプリ開発](dotnet-console-develop)
-- [VS Code で Git を使う](git-and-vscode)
+- [.NET コンソールアプリ開発 with VS Code](dotnet-console-develop)
+- [Git with VS Code](git-with-vscode)
 - [自力でバージョン管理](legacy-version-control)
 - [使用ソフトウェアのライセンス情報](licenses)
 - [Node.js](node.js)

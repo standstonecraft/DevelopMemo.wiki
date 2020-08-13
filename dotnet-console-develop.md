@@ -1,4 +1,4 @@
-# VS Code での .NET コンソールアプリ開発
+# .NET コンソールアプリ開発 with VS Code
 
 ## ソフトウェア導入
 
