@@ -16,10 +16,24 @@ B フォルダでは C#を開発するため別の拡張を入れたり専用の
 
 ## 初期設定
 
+### WSL の通知がうるさい場合
+
 - `The 'Remote - WSL' extension is...` がうるさい場合
   - <kbd>⚙</kbd>
   - <kbd>Don't show again</kbd>
   - <kbd>No</kbd>
+
+### プロキシ設定が必要な場合
+
+プロキシ設定は IE 等と共有されていないため設定が必要。
+
+- VS Code を起動
+- <kbd>F1</kbd> '>Open Settings (JSON)`
+- 最初の開きカッコの直後に追加
+  ```
+  "http.proxy": "xxx.xxx.xxx.xxx:yyyy",
+  "http.proxyStrictSSL": false,
+  ```
 
 ## サイドバー
 

@@ -11,23 +11,11 @@ cinst dotnet-console-develop-choco.config --log-file=installResult.txt -y
 
 ```
 
-## VS Code
-
-### 拡張導入
+## 拡張導入
 
 VS Code の GUI でも導入可能だが数が多いので一括で導入する
 
-#### プロキシ設定が必要な場合
-
-- VS Code を起動
-- <kbd>F1</kbd> '>Open Settings (JSON)`
-- 最初の開きカッコの直後に追加
-  ```
-  "http.proxy": "xxx.xxx.xxx.xxx:yyyy",
-  "http.proxyStrictSSL": false,
-  ```
-
-#### 導入
+VS Code の初期設定を済ませておくこと [[vscode]]
 
 ```powershell
 # PowerShell
@@ -58,7 +46,7 @@ code --install-extension 'ms-vscode.powershell'
 
 ```
 
-使い方は [vscode.md](vscode.md)
+使い方は [[vscode]]
 
 editorconfig を Omnisharp に実行させる場合は、`%USERPROFILE%\.omnisharp`
 に下記のファイルを配置する。またここで Omnisharp 用の設定も記述する。
@@ -67,10 +55,7 @@ omnisharp.json
 
 ```json
 {
-  "$desc": [
-    "設定項目はこちらを参照",
-    "https://github.com/OmniSharp/omnisharp-roslyn/wiki/Configuration-Options"
-  ],
+  "$desc": ["設定項目はこちらを参照", "https://github.com/OmniSharp/omnisharp-roslyn/wiki/Configuration-Options"],
   "RoslynExtensionsOptions": {
     "enableAnalyzersSupport": true
   },
@@ -80,3 +65,54 @@ omnisharp.json
   }
 }
 ```
+
+## プロジェクト作成
+
+### .NET Core
+
+```powershell
+# PowerShell
+$ProjectName = "SomethingCoolName"
+dotnet new console -n "${ProjectName}" -o src
+dotnet new xunit -o test -n "${ProjectName}.Test"
+cd test
+dotnet add reference ../src/"${ProjectName}.csproj"
+cd ..
+
+```
+
+### .NET Framework
+
+.NET Framework でも開発可能。その場合は`--target-framework-override`オプションを使用する。
+
+下記 `net47` は .NET Framework 4.7 の場合。
+バージョンの表記方法は [Target frameworks in SDK-style projects - .NET | Microsoft Docs](https://docs.microsoft.com/en-us/dotnet/standard/frameworks) で確認のこと
+
+```powershell
+# PowerShell
+$ProjectName = "SomethingCoolName"
+dotnet new console --target-framework-override net47 -n "${ProjectName}" -o src
+dotnet new xunit --target-framework-override net47 -o test -n "${ProjectName}.Test"
+cd test
+dotnet add reference ../src/"${ProjectName}.csproj"
+cd ..
+
+```
+
+## ライセンス管理
+
+ライブラリのライセンスを一括出力する方法
+
+```powershell
+# PowerShell
+dotnet tool install --global dotnet-project-licenses
+```
+
+出力方法
+
+```powershell
+# PowerShell
+dotnet-project-licenses -i .
+```
+
+[visual studio 2010 - How to generate model from database using Dapper? - Stack Overflow](https://stackoverflow.com/questions/11056141/how-to-generate-model-from-database-using-dapper)
