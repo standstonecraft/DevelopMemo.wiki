@@ -12,5 +12,5 @@ Wiki 内の検索は上の検索窓から可能
 
 ## Wiki 編集
 
-genSidebar.ps1 で目次が最新化される
+genSidebar.ps1 で目次が最新化される  
 ビルドタスクと `.git/hooks/pre-commit` で呼び出される
