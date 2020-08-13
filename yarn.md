@@ -1,4 +1,4 @@
-# npm よりも Yarn
+# Yarn(npm よりも)
 
 ##前提
 
@@ -6,21 +6,27 @@
 
 ## 導入
 
-管理者権限 required
-
-```powershell
-# PowerShell
-choco install yarn
+```sh
+# shell
+npm install yarn --global
 ```
 
 プロジェクト(フォルダ)で Yarn を有効にする
 
-```powershell
-# PowerShell
+```sh
+# shell
 yarn init
 ```
 
-## 更新
+## 依存性の最新化
+
+Node.js のバージョンを変えたり久しぶりに改修するときなど
+
+```sh
+yarn upgrade --latest
+```
+
+## Yarn 自体の更新
 
 > Note: self-update is not available.
 
@@ -29,4 +35,15 @@ yarn init
 ```bat
 npm uninstall yarn -g
 npm install yarn -g
+```
+
+## トラブルシューティング
+
+### `Response code 404` を含むエラーが出た
+
+```sh
+# jpeg のimagemin でのエラーがこれで治った
+sudo apt-get install libtool automake autoconf nasm
+# gifsicle でのエラーがこれで治った
+sudo apt-get install dh-autoreconf
 ```
