@@ -64,6 +64,16 @@ omnisharp.json
     "OrganizeImports": true
   }
 }
+
+```
+
+また、 `settings.json` にも設定の追加が必要。
+
+```json
+{
+  "omnisharp.enableEditorConfigSupport": true,
+  "omnisharp.enableRoslynAnalyzers": true,
+}
 ```
 
 ## プロジェクト作成
